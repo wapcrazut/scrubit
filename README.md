@@ -2,6 +2,10 @@
 
 A browser-based tool that strips hidden metadata: GPS coordinates, camera make/model, timestamps, embedded text fields, out of photos before you share them. No server, no upload, no build step: open the page and it runs entirely on your device.
 
+**Try it at [scrubit.dev](https://scrubit.dev)**
+
+<img src="docs/demo.gif" alt="Demo: a photo is dropped onto Scrubit, its hidden metadata is blacked out, and the clean copy is downloaded" width="400">
+
 ## Features
 
 - **Drag-and-drop or file picker** for JPEG, PNG, and WebP images, one or many at a time
@@ -48,7 +52,8 @@ An internet connection is only needed to load the page's font and the JSZip libr
 ├── index.html    # Markup
 ├── styles.css    # All styling
 ├── script.js     # Metadata parsing, canvas-based stripping, UI logic
-├── docs/         # How Scrubit works, metadata inventory
+├── favicon.*     # Browser tab icon (plus apple-touch-icon.png for iOS)
+├── docs/         # How Scrubit works, metadata inventory, demo GIF
 ├── tests/        # Detection tests (Node's built-in test runner)
 └── README.md
 ```
