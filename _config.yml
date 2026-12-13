@@ -1,0 +1,6 @@
+# GitHub Pages settings: files in the repo that should not be published on scrubit.dev.
+exclude:
+  - docs/
+  - tests/
+  - README.md
+  - LICENSE
