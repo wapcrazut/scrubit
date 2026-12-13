@@ -4,7 +4,9 @@ A browser-based tool that strips hidden metadata: GPS coordinates, camera make/m
 
 **Try it at [scrubit.dev](https://scrubit.dev)**
 
-<img src="docs/demo.gif" alt="Demo: a photo is dropped onto Scrubit, its hidden metadata is blacked out, and the clean copy is downloaded" width="400">
+<p align="center">
+  <img src="docs/demo.gif" alt="Demo: a photo is dropped onto Scrubit, its hidden metadata is blacked out, and the clean copy is downloaded" width="400">
+</p>
 
 ## Features
 
