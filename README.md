@@ -55,6 +55,7 @@ An internet connection is only needed to load the page's font and the JSZip libr
 ├── styles.css    # All styling
 ├── script.js     # Metadata parsing, canvas-based stripping, UI logic
 ├── favicon.*     # Browser tab icon (plus apple-touch-icon.png for iOS)
+├── og-image.png  # Preview image shown when the site is shared
 ├── docs/         # How Scrubit works, metadata inventory, demo GIF
 ├── tests/        # Detection tests (Node's built-in test runner)
 └── README.md
