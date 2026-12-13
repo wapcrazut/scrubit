@@ -471,7 +471,7 @@
     if (items === null) {
       const p = document.createElement('div');
       p.className = 'meta-unknown';
-      p.textContent = 'Metadata check unavailable for this format. Stripping proceeds anyway.';
+      p.textContent = 'Metadata check unavailable for this format. Hidden data is removed anyway.';
       refs.metaList.appendChild(p);
       return;
     }

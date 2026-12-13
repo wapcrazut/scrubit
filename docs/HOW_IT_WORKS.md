@@ -35,7 +35,7 @@ The file is read with `file.arrayBuffer()` and dispatched by MIME type. The func
 
 | Return value | Meaning | UI message |
 | --- | --- | --- |
-| `null` | Could not check (parse error, unsupported type) | "Metadata check unavailable for this format. Stripping proceeds anyway." |
+| `null` | Could not check (parse error, unsupported type) | "Metadata check unavailable for this format. Hidden data is removed anyway." |
 | `[]` | Checked, nothing found | "No known identifying metadata found." |
 | `[{label, value}, ...]` | Items found | One row per item |
 
