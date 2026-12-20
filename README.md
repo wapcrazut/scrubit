@@ -16,7 +16,9 @@ A browser-based tool that strips hidden metadata: GPS coordinates, camera make/m
 - **Always strips everything**, even for formats where full metadata parsing isn't implemented; the removal step doesn't depend on the detection step being complete
 - **Format conversion** to JPEG, PNG, or WebP, with an adjustable quality setting for lossy formats
 - **Batch download** as a `.zip` once more than one file has been processed
-- **Zero network dependency for the actual work**: the only external requests are for the JSZip library and the page's fonts, both loaded once from a CDN, with the script integrity-checked; no image data ever leaves the browser tab
+- **Share button** next to Download, on phones and other devices that support sharing files, to send the clean copy straight to another app
+- **Installable app** that works offline: add it to your home screen or desktop from the browser, and once it has loaded once it opens and works without a connection
+- **No third-party requests**: the JSZip library and the fonts are hosted in this repo, so the page only ever talks to the site it was loaded from, and no image data ever leaves the browser tab
 
 ## How it works
 
@@ -45,7 +47,7 @@ No dependencies to install and nothing to build. Either:
   python3 -m http.server
   ```
 
-An internet connection is only needed to load the page's font and the JSZip library from a CDN on first load; image processing itself works offline.
+Everything the page needs is in the folder, so no internet connection is required. Opened as a file, the page works but can't be installed and doesn't save itself for offline use: those need it served over `http://localhost` or HTTPS.
 
 ## Project structure
 
@@ -54,7 +56,12 @@ An internet connection is only needed to load the page's font and the JSZip libr
 ├── index.html    # Markup
 ├── styles.css    # All styling
 ├── script.js     # Metadata parsing, canvas-based stripping, UI logic
+├── pwa.js        # Registers the service worker
+├── sw.js         # Service worker: saves the site for offline use
+├── manifest.webmanifest  # App name, colors and icons for installing
 ├── favicon.*     # Browser tab icon (plus apple-touch-icon.png for iOS)
+├── icon-*.png    # App icons, exported from favicon.svg
+├── third-party/  # JSZip and the IBM Plex fonts (with their licence)
 ├── og-image.png  # Preview image shown when the site is shared
 ├── docs/         # How Scrubit works, metadata inventory, demo GIF
 ├── tests/        # Detection tests (Node's built-in test runner)
@@ -69,7 +76,7 @@ The metadata detection code is covered by tests that need no installed dependenc
 node --test 'tests/*.test.mjs'
 ```
 
-`tests/inspect-jpeg.test.mjs` builds JPEG byte structures by hand and runs everywhere. `tests/exiftool.test.mjs` writes real files with [ExifTool](https://exiftool.org) and checks the parser's output against them; it skips itself if `exiftool` is not installed (for example `sudo apt install libimage-exiftool-perl`).
+`tests/inspect-jpeg.test.mjs` builds JPEG byte structures by hand and runs everywhere. `tests/pwa.test.mjs` checks that every file the page uses is saved for offline use, and that the app doesn't register for the system Share menu, which could send shared photos to the server (see [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md#privacy-properties)). `tests/exiftool.test.mjs` writes real files with [ExifTool](https://exiftool.org) and checks the parser's output against them; it skips itself if `exiftool` is not installed (for example `sudo apt install libimage-exiftool-perl`).
 
 ## Browser support
 

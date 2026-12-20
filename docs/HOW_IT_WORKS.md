@@ -114,13 +114,14 @@ On success, the card:
 
 - shows `original size → cleaned size`,
 - replaces the status with a **Download** link for the new Blob, named `<original-name>-clean.<ext>` (the extension follows the output MIME type),
+- adds a **Share** button next to it when `navigator.canShare({ files })` accepts the file (most phones, some desktops). It opens the system share sheet with the same Blob. Closing the sheet is not treated as an error,
 - reveals the `CLEARED` stamp,
 - plays the redaction animation, with each metadata row getting the `redacted` class on a 120 ms stagger,
 - pushes `{ name, blob }` to `processedFiles`.
 
 ### 8. Batch download
 
-Once two or more files have been processed, the "Download all as .zip" row appears. Clicking it builds a zip in memory with JSZip (loaded from a CDN with a Subresource Integrity hash, so a tampered copy is refused), containing every entry in `processedFiles`, and triggers a download named `scrubbed-images.zip`. The cleaned bytes are the same blobs offered individually. If zipping fails, the button says so and can be clicked again.
+Once two or more files have been processed, the "Download all as .zip" row appears. Clicking it builds a zip in memory with JSZip (hosted in the repo at `third-party/jszip.min.js`), containing every entry in `processedFiles`, and triggers a download named `scrubbed-images.zip`. The cleaned bytes are the same blobs offered individually. If zipping fails, the button says so and can be clicked again.
 
 ## What is and isn't guaranteed
 
@@ -139,7 +140,9 @@ Once two or more files have been processed, the "Download all as .zip" row appea
 ## Privacy properties
 
 - The original `File` is only ever read locally (`arrayBuffer`, `createImageBitmap`, `createObjectURL`).
-- The only network requests are for the JSZip script (integrity-checked against a pinned SHA-512) and the page fonts. No request carries image data.
+- The page only requests its own files (HTML, CSS, scripts, fonts, icons) from the site it was loaded from; nothing is loaded from third parties. No request carries image data.
+- The service worker (`sw.js`) handles the page's own `GET` requests, to save and serve those files for offline use. Photos chosen or dropped on the page never pass through it.
+- **No Share menu entry, on purpose.** An installed web app can ask to appear in Android's Share menu (`share_target` in the manifest), but the shared photos then arrive as an upload to the site. The service worker can catch that upload, but whenever it is missing (site data cleared, storage freed by the system, a failed install) the browser sends the photos to the server. Since that can't be ruled out, Scrubit doesn't register for it, and `tests/pwa.test.mjs` fails if `share_target` is added. Photos come in only through the file picker or drag and drop.
 - Object URLs are short-lived: a thumbnail's URL is revoked as soon as the image has loaded, and a download's URL is created when the link is clicked and revoked ten seconds later. They are local `blob:` URLs and are not reachable from other origins.
 
 ## Code map
@@ -154,3 +157,5 @@ Once two or more files have been processed, the "Download all as .zip" row appea
 | Stripping | `stripMetadata` |
 | UI | `createCard`, `renderMetadata`, `redactRows`, `updateZipVisibility` |
 | Batch download | `zipBtn` click handler |
+| Share | inside `scrubFile` |
+| Offline and install | `pwa.js` (registration), `sw.js` (network first, saved copy when offline), `manifest.webmanifest` |

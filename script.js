@@ -587,6 +587,23 @@
         downloadBlob(cleanedBlob, outName);
       });
       refs.status.appendChild(link);
+
+      // Share sheet (phones, some desktops). share() must run straight from the click.
+      const shareFile = new File([cleanedBlob], outName, { type: actualMime });
+      if (navigator.canShare && navigator.canShare({ files: [shareFile] })) {
+        const share = document.createElement('button');
+        share.type = 'button';
+        share.className = 'download-link share-link';
+        share.textContent = 'Share';
+        share.addEventListener('click', () => {
+          share.textContent = 'Share';
+          navigator.share({ files: [shareFile] }).catch((err) => {
+            if (err.name !== 'AbortError') share.textContent = 'Share failed'; // AbortError = the user closed the sheet
+          });
+        });
+        refs.status.appendChild(share);
+      }
+
       if (actualMime !== mime) {
         const note = document.createElement('div');
         note.className = 'meta-unknown';
