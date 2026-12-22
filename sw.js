@@ -3,13 +3,14 @@
 // Bump CACHE when FILES changes, so installs fetch the new set and old caches are deleted.
 "use strict";
 
-const CACHE = 'scrubit-v1';
+const CACHE = 'scrubit-v2';
 const FILES = [
   './',
   'index.html',
   'styles.css',
   'script.js',
   'pwa.js',
+  'christmas.js',
   'manifest.webmanifest',
   'favicon.ico',
   'favicon.svg',

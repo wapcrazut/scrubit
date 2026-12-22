@@ -461,6 +461,46 @@
 
   footer strong{ color: var(--ink); font-weight: 500; }
 
+  /* Christmas easter egg (christmas.js) */
+  header h1 .dot{
+    position: relative;
+    padding: 0 12px;
+    margin: 0 -12px;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .xmas-hat{
+    position: absolute;
+    left: 50%;
+    bottom: 0.42em;
+    width: 0.62em;
+    transform: translateX(-46%) rotate(8deg);
+  }
+
+  .xmas-snow{
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .xmas-snow i{
+    position: absolute;
+    top: -12px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid #b4c0c6;
+    animation: xmas-fall linear 2 both;
+  }
+
+  @keyframes xmas-fall{
+    to{ transform: translate(var(--drift), calc(100vh + 24px)); }
+  }
+
   :focus-visible{
     outline: 2px solid var(--ink);
     outline-offset: 2px;
@@ -468,6 +508,7 @@
 
   @media (prefers-reduced-motion: reduce){
     .meta-bar, .stamp, .dropzone{ transition: none !important; }
+    .xmas-snow{ display: none; }
   }
 
   @media (max-width: 480px){
